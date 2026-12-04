@@ -31,6 +31,12 @@ test('ignores user lines and broken JSON', () => {
   assert.strictEqual(turnFromLine(JSON.stringify({ type: 'user', message: { content: 'hi' } })), null);
 });
 
+test('skips synthetic replies that never reached a model', () => {
+  const l = JSON.parse(line('s', '2026-01-01T00:00:00Z', 0, 0));
+  l.message.model = '<synthetic>';
+  assert.strictEqual(turnFromLine(JSON.stringify(l)), null);
+});
+
 test('never keeps message text', () => {
   const t = turnFromLine(line('a', '2026-01-01T00:00:00Z', 10, 0));
   assert.ok(!JSON.stringify(t).includes('SECRET'));

@@ -38,7 +38,8 @@ function turnFromLine(line) {
   }
   const m = d && d.type === 'assistant' ? d.message : null;
   const u = m && typeof m === 'object' ? m.usage : null;
-  if (!u || !d.timestamp) return null;
+  // Claude Code logs "<synthetic>" replies (interrupts, local errors) that never reached a model.
+  if (!u || !d.timestamp || m.model === '<synthetic>') return null;
   const cc = u.cache_creation || {};
   return {
     id: m.id || null,
