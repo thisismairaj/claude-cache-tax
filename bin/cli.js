@@ -35,7 +35,8 @@ const mtok = (n) => (n / 1e6).toFixed(1) + 'M';
 function render(r) {
   const t = r.total;
   const lines = [];
-  lines.push(`Sessions: ${r.sessions}, replies: ${t.turns}, from ${r.from?.slice(0, 10)} to ${r.to?.slice(0, 10)}`);
+  const days = r.from ? Math.max(1, Math.round((Date.parse(r.to) - Date.parse(r.from)) / 86400e3)) : 0;
+  lines.push(`Sessions: ${r.sessions}, replies: ${t.turns}, over ${days} days`);
   lines.push(`Cache writes: ${mtok(t.write)} tokens, cache reads: ${mtok(t.read)} tokens (${(t.read / (t.write || 1)).toFixed(0)} reads per write)`);
   lines.push(`Cache lifetime of the writes: 1 hour ${pct(t.write1h, t.write)}, 5 minutes ${pct(t.write5m, t.write)}`);
   lines.push('');

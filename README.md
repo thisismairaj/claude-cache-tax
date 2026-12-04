@@ -9,7 +9,7 @@ npx claude-cache-tax
 ```
 
 ```
-Sessions: 430, replies: 47766, from 2026-09-25 to 2026-12-04
+Sessions: 430, replies: 47766, over 70 days
 Cache writes: 236.4M tokens, cache reads: 15232.2M tokens (64 reads per write)
 Cache lifetime of the writes: 1 hour 74.4%, 5 minutes 25.6%
 
