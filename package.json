@@ -1,0 +1,35 @@
+{
+  "name": "claude-cache-tax",
+  "version": "0.1.0",
+  "description": "See when your Claude Code prompt cache gets rebuilt: cache writes by the pause before each reply, 1-hour vs 5-minute cache, per model. Reads local logs only.",
+  "bin": {
+    "claude-cache-tax": "bin/cli.js"
+  },
+  "main": "src/scan.js",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "prompt-caching",
+    "anthropic",
+    "llm-cost",
+    "cli"
+  ],
+  "author": "Muhammad Mairaj (https://thisismairaj.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thisismairaj/claude-cache-tax.git"
+  },
+  "homepage": "https://github.com/thisismairaj/claude-cache-tax#readme",
+  "bugs": "https://github.com/thisismairaj/claude-cache-tax/issues"
+}
