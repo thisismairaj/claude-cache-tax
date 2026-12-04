@@ -1,6 +1,6 @@
 {
   "name": "claude-cache-tax",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See when your Claude Code prompt cache gets rebuilt: cache writes by the pause before each reply, 1-hour vs 5-minute cache, per model. Reads local logs only.",
   "bin": {
     "claude-cache-tax": "bin/cli.js"
